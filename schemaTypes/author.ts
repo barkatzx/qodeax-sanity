@@ -9,6 +9,13 @@ export default defineType({
       name: 'name',
       title: 'Name',
       type: 'string',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'role',
+      title: 'Role',
+      type: 'string',
+      description: 'Optional. Shown beneath the author name, for example "Founder & Engineer".',
     }),
     defineField({
       name: 'slug',
@@ -26,11 +33,20 @@ export default defineType({
       options: {
         hotspot: true,
       },
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Alternative text',
+          type: 'string',
+          description: 'Describe the portrait for screen readers.',
+        }),
+      ],
     }),
     defineField({
       name: 'bio',
       title: 'Bio',
       type: 'array',
+      description: 'A short biography shown at the end of the author’s articles.',
       of: [
         {
           title: 'Block',
@@ -44,6 +60,7 @@ export default defineType({
   preview: {
     select: {
       title: 'name',
+      subtitle: 'role',
       media: 'image',
     },
   },
