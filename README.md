@@ -1,35 +1,60 @@
-# Sanity Blog (TypeScript)
+# Qodeax Studio (Sanity CMS)
 
-This is a modern blog application built with [Sanity](https://www.sanity.io/) as a headless CMS and [Next.js](https://nextjs.org/) as the frontend, developed using [TypeScript](https://www.typescriptlang.org/). The project integrates dynamic content fetching and static generation, allowing you to manage and display blog posts efficiently..
+Content workspace for the Qodeax website.
 
-## 🚀 Features
+## Content models
 
-- ⚙️ **Sanity Studio**  
-  A fully customizable headless CMS that lets you create and manage your content easily through a user-friendly interface. Designed for developers and content creators alike, it supports custom document types, validation, and real-time collaboration.
+| Model | Purpose |
+| --- | --- |
+| `project` | Editorial case studies with confidentiality controls, outcomes, supporting images, and reusable technology references |
+| `technology` | Reusable technology documents grouped by category |
+| `post` | Journal articles with authors, categories, images, code blocks, and SEO |
+| `careers` | Job postings with publication status, closing dates, application method, and structured role details |
+| `jobApplication` | Applications submitted through the website (stored by the server API) |
+| `author`, `category`, `team` | Supporting references |
+| `seo` | Shared metadata object |
 
-- ⚡ **Next.js Frontend**  
-  Built using Next.js with Static Site Generation (SSG) and Incremental Static Regeneration (ISR) to ensure fast performance, better SEO, and efficient content updates. Routes are dynamically generated from Sanity content, enabling scalability and flexibility.
+The Studio also includes a separate **Qodeax Dashboard** workspace backed by the
+private dashboard project (`SANITY_STUDIO_DASHBOARD_PROJECTID`). It contains the
+private business schemas:
 
-- 🔒 **TypeScript**  
-  The entire codebase uses TypeScript for enhanced developer experience, type safety, and easier debugging. With strong typings for both the frontend and Sanity schemas, it ensures better reliability and maintainability of the project.
+| Model | Purpose |
+| --- | --- |
+| `agencyProject` | Client projects, contracts, status, and delivery dates (kept separate from public case studies) |
+| `income` | Confirmed or pending income, optionally linked to a project |
+| `expense` | Agency expenses by category |
+| `agencyUser` | Dashboard login accounts with salted scrypt password hashes |
+| `agencySession` | Server-managed session hashes and expiry |
+| `agencySettings` | Singleton default currency and agency settings |
 
-- 📝 **Rich Content**  
-  Blog posts include support for:
+Financial records must never be stored in the public website dataset. Project
+received and outstanding amounts are calculated from confirmed linked income;
+they are not manually editable fields.
 
-  - Portable text (Sanity's rich text format)
-  - Featured images
-  - Categories
-  - Author details with bios and images  
-    This allows for creating engaging and media-rich articles while keeping everything modular and editable in the CMS.
+## Studio navigation
 
-- 📁 **Project Schema**  
-  A custom Sanity schema designed to manage portfolio or client projects. Each project includes:
-  - **Title** – The name of the project
-  - **Description** – A summary of what the project is about
-  - **Image** – A hero image or thumbnail for the project
-  - **Key Features** – A list of highlights or functionalities
-  - **Live Link** – A URL to view the live project
-  - **GitHub Repositories** – Links to both client-side and server-side repos (if applicable)
-  - **Category** – For grouping or filtering projects
-  - **Tech Stack** – Technologies used (e.g., React, Node.js, Tailwind)  
-    This makes it perfect for developers and freelancers who want to showcase their work dynamically and professionally.
+1. Case studies
+2. Journal, authors, and categories
+3. Careers and job applications
+4. Technology references and team
+
+## Removing legacy product/service settings
+
+The removed feature documents are cleaned with a guarded migration. It is a dry
+run unless `--confirm` is supplied.
+
+```bash
+npx sanity exec migrations/remove-removed-content.ts --with-user-token
+npx sanity exec migrations/remove-removed-content.ts --with-user-token -- --confirm
+```
+
+## Development
+
+```bash
+npm install
+npm run dev
+```
+
+```bash
+npm run build
+```
