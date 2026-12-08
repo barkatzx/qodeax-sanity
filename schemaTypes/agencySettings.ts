@@ -63,6 +63,24 @@ export default defineType({
       validation: (Rule) => Rule.positive().precision(4),
     }),
     defineField({
+      name: 'paymentInstructions',
+      title: 'Invoice payment instructions',
+      type: 'text',
+      rows: 5,
+      description:
+        'Shown on printed invoices. Add bank details, bKash/Nagad numbers, or other payment instructions. Do not include passwords or sensitive credentials.',
+      validation: (Rule) => Rule.max(2000),
+    }),
+    defineField({
+      name: 'invoiceNotes',
+      title: 'Invoice footer note',
+      type: 'text',
+      rows: 3,
+      description:
+        'Optional message printed at the bottom of invoices, for example payment terms or a thank-you note.',
+      validation: (Rule) => Rule.max(1000),
+    }),
+    defineField({
       name: 'updatedAt',
       title: 'Updated at',
       type: 'datetime',
