@@ -20,7 +20,20 @@ export const PROJECT_TYPE_OPTIONS = [
   {title: 'SaaS Platform', value: 'saas'},
   {title: 'Custom Software', value: 'custom-software'},
   {title: 'Maintenance', value: 'maintenance'},
+  {title: 'WordPress Development', value: 'wordpress'},
+  {title: 'E-commerce Development', value: 'ecommerce'},
+  {title: 'UI/UX Design', value: 'ui-ux'},
+  {title: 'API Development', value: 'api-development'},
+  {title: 'AI / Machine Learning', value: 'ai-ml'},
+  {title: 'DevOps / Cloud Services', value: 'devops-cloud'},
   {title: 'Other', value: 'other'},
+]
+
+export const PRIORITY_OPTIONS = [
+  {title: 'Low', value: 'low'},
+  {title: 'Medium', value: 'medium'},
+  {title: 'High', value: 'high'},
+  {title: 'Urgent', value: 'urgent'},
 ]
 
 /**
@@ -48,6 +61,15 @@ export default defineType({
       validation: (Rule) => Rule.required().max(160),
     }),
     defineField({
+      name: 'projectId',
+      title: 'Project ID',
+      type: 'string',
+      group: 'overview',
+      readOnly: true,
+      description: 'Generated automatically by the dashboard. Never edit this value.',
+      validation: (Rule) => Rule.required().max(40),
+    }),
+    defineField({
       name: 'description',
       title: 'Project description',
       type: 'text',
@@ -72,6 +94,24 @@ export default defineType({
       options: {list: PROJECT_STATUS_OPTIONS, layout: 'radio'},
       initialValue: 'lead',
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'priority',
+      title: 'Priority',
+      type: 'string',
+      group: 'overview',
+      options: {list: PRIORITY_OPTIONS},
+      description: 'Optional. Use for internal delivery triage.',
+    }),
+    defineField({
+      name: 'client',
+      title: 'Client record',
+      type: 'reference',
+      to: [{type: 'agencyClient'}],
+      group: 'client',
+      readOnly: true,
+      description:
+        'Linked automatically from the client email. Edit client details from the Clients section.',
     }),
     defineField({
       name: 'clientName',
@@ -135,10 +175,30 @@ export default defineType({
     }),
     defineField({
       name: 'notes',
-      title: 'Project notes',
+      title: 'Internal notes',
       type: 'text',
       rows: 6,
       group: 'internal',
+      description: 'Private project notes. Never shown on invoices or public pages.',
+    }),
+    defineField({
+      name: 'contractNotes',
+      title: 'Contract notes',
+      type: 'text',
+      rows: 6,
+      group: 'finance',
+      description:
+        'Contract-specific information such as payment terms and agreement conditions. Private; never shown on invoices or public pages.',
+      validation: (Rule) => Rule.max(4000),
+    }),
+    defineField({
+      name: 'contractDocument',
+      title: 'Contract document',
+      type: 'file',
+      group: 'finance',
+      options: {accept: 'application/pdf'},
+      description:
+        'Optional PDF contract. Stored privately in the dashboard dataset and only available to signed-in administrators.',
     }),
     defineField({
       name: 'statusUpdatedAt',
@@ -192,20 +252,21 @@ export default defineType({
   preview: {
     select: {
       title: 'title',
+      projectId: 'projectId',
       client: 'clientName',
       status: 'status',
       currency: 'currency',
       contractValue: 'contractValue',
       archivedAt: 'archivedAt',
     },
-    prepare({title, client, status, currency, contractValue, archivedAt}) {
+    prepare({title, projectId, client, status, currency, contractValue, archivedAt}) {
       const value =
         typeof contractValue === 'number'
           ? `${currency === 'BDT' ? '৳' : '$'}${contractValue.toLocaleString('en-US')}`
           : ''
       return {
         title: archivedAt ? `${title} — Archived` : title,
-        subtitle: [client, status, value].filter(Boolean).join(' · '),
+        subtitle: [projectId, client, status, value].filter(Boolean).join(' · '),
       }
     },
   },

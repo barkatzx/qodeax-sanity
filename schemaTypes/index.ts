@@ -1,3 +1,4 @@
+import agencyClient from './agencyClient'
 import agencyProject from './agencyProject'
 import agencySession from './agencySession'
 import agencySettings from './agencySettings'
@@ -19,6 +20,7 @@ import technology from './technology'
 /** Private business records live in the separate, private dashboard dataset. */
 export const dashboardSchemaTypes = [
   agencyProject,
+  agencyClient,
   income,
   expense,
   agencySettings,

@@ -33,6 +33,29 @@ export default defineType({
       validation: (Rule) => Rule.max(200),
     }),
     defineField({
+      name: 'logo',
+      title: 'Agency logo',
+      type: 'image',
+      description:
+        'Optional logo used on printed invoices. Leave empty to use the Qodeax logo.',
+      options: {hotspot: false},
+    }),
+    defineField({
+      name: 'businessAddress',
+      title: 'Business address',
+      type: 'text',
+      rows: 4,
+      description:
+        'Optional multi-line address shown on invoices and in agency settings.',
+      validation: (Rule) => Rule.max(1000),
+    }),
+    defineField({
+      name: 'country',
+      title: 'Country',
+      type: 'string',
+      validation: (Rule) => Rule.max(100),
+    }),
+    defineField({
       name: 'defaultCurrency',
       title: 'Default currency',
       type: 'string',

@@ -26,7 +26,8 @@ It contains the private business schemas:
 
 | Model | Purpose |
 | --- | --- |
-| `agencyProject` | Client projects, contracts, status, and delivery dates (kept separate from public case studies) |
+| `agencyProject` | Client projects, contracts, status, priority, contract notes/documents, and delivery dates (kept separate from public case studies) |
+| `agencyClient` | Reusable clients with permanent Client IDs, contact details, country, and address |
 | `income` | Confirmed or pending income, optionally linked to a project |
 | `expense` | Agency expenses by category |
 | `agencyUser` | Dashboard login accounts with salted scrypt password hashes |
