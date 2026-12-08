@@ -13,7 +13,7 @@ const dashboardDataset =
 const siteConfig = defineConfig({
   name: 'site',
   title: 'Qodeax Studio',
-  basePath: '/',
+  basePath: '/site',
 
   projectId,
   dataset,

@@ -15,8 +15,14 @@ Content workspace for the Qodeax website.
 | `seo` | Shared metadata object |
 
 The Studio also includes a separate **Qodeax Dashboard** workspace backed by the
-private dashboard project (`SANITY_STUDIO_DASHBOARD_PROJECTID`). It contains the
-private business schemas:
+private dashboard project (`SANITY_STUDIO_DASHBOARD_PROJECTID`). Because Sanity
+requires every workspace base path to have the same number of segments, the
+workspaces are available at:
+
+- `/site` — public website content
+- `/dashboard` — private agency records
+
+It contains the private business schemas:
 
 | Model | Purpose |
 | --- | --- |
