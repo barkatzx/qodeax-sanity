@@ -27,6 +27,8 @@ export const PROJECT_TYPE_OPTIONS = [
   {title: 'API Development', value: 'api-development'},
   {title: 'AI / Machine Learning', value: 'ai-ml'},
   {title: 'DevOps / Cloud Services', value: 'devops-cloud'},
+  {title: 'QDMS – One-Time License Fee', value: 'qdms-license'},
+  {title: 'QDMS – Monthly Subscription Plan', value: 'qdms-subscription'},
   {title: 'Other', value: 'other'},
 ]
 
