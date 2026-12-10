@@ -36,6 +36,25 @@ export default defineType({
       validation: (Rule) => Rule.max(160),
     }),
     defineField({
+      name: 'avatar',
+      title: 'Client avatar',
+      type: 'image',
+      group: 'basic',
+      description:
+        'Optional profile image shown next to the client in the dashboard.',
+      options: {
+        hotspot: true,
+      },
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Alternative text',
+          type: 'string',
+          description: 'Describe the image for screen readers.',
+        }),
+      ],
+    }),
+    defineField({
       name: 'email',
       title: 'Email',
       type: 'string',
@@ -59,6 +78,42 @@ export default defineType({
       type: 'url',
       group: 'contact',
       validation: (Rule) => Rule.uri({scheme: ['http', 'https']}),
+    }),
+    defineField({
+      name: 'socialMedia',
+      title: 'Social media',
+      type: 'object',
+      group: 'contact',
+      description: 'Optional public profiles shown on the client record.',
+      fields: [
+        defineField({
+          name: 'facebook',
+          title: 'Facebook',
+          type: 'url',
+        }),
+        defineField({
+          name: 'linkedin',
+          title: 'LinkedIn',
+          type: 'url',
+        }),
+        defineField({
+          name: 'instagram',
+          title: 'Instagram',
+          type: 'url',
+        }),
+        defineField({
+          name: 'twitter',
+          title: 'Twitter / X',
+          type: 'url',
+        }),
+        defineField({
+          name: 'whatsapp',
+          title: 'WhatsApp',
+          type: 'url',
+          description:
+            'Use the wa.me format, for example https://wa.me/8801700000000.',
+        }),
+      ],
     }),
     defineField({
       name: 'country',
@@ -104,11 +159,18 @@ export default defineType({
     },
   ],
   preview: {
-    select: {title: 'name', company: 'company', email: 'email', clientId: 'clientId'},
-    prepare({title, company, email, clientId}) {
+    select: {
+      title: 'name',
+      company: 'company',
+      email: 'email',
+      clientId: 'clientId',
+      media: 'avatar',
+    },
+    prepare({title, company, email, clientId, media}) {
       return {
         title: title || email,
         subtitle: [clientId, company, email].filter(Boolean).join(' · '),
+        media,
       }
     },
   },
