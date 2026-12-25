@@ -27,7 +27,8 @@ It contains the private business schemas:
 | Model | Purpose |
 | --- | --- |
 | `agencyProject` | Client projects, contracts, status, priority, contract notes/documents, and delivery dates (kept separate from public case studies) |
-| `agencyClient` | Reusable clients with permanent Client IDs, contact details, country, and address |
+| `agencyClient` | Reusable clients with permanent Client IDs, contact details, country, address, two-stage CRM lifecycle (onboarding/confirmed), pipeline details, and confirmation data |
+| `agencyFollowUp` | Chronological follow-up records linked to clients, with dates, type, notes, outcome, completion status, and optional next follow-up date |
 | `income` | Confirmed or pending income, optionally linked to a project |
 | `expense` | Agency expenses by category |
 | `agencyUser` | Dashboard login accounts with salted scrypt password hashes |
@@ -54,6 +55,19 @@ run unless `--confirm` is supplied.
 npx sanity exec migrations/remove-removed-content.ts --with-user-token
 npx sanity exec migrations/remove-removed-content.ts --with-user-token -- --confirm
 ```
+
+## Client CRM lifecycle backfill
+
+Existing private dashboard clients predate the onboarding pipeline. The guarded
+migration fills only missing fields (`setIfMissing`) and never deletes records:
+
+```bash
+npx sanity exec migrations/backfill-client-lifecycle.ts --with-user-token -- --dry-run
+npx sanity exec migrations/backfill-client-lifecycle.ts --with-user-token
+```
+
+Existing clients are marked `CONFIRMED`. The equivalent dashboard script is
+`npm run dashboard:backfill-crm` in `qodeax-client`.
 
 ## Development
 

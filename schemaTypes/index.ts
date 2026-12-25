@@ -1,4 +1,5 @@
 import agencyClient from './agencyClient'
+import agencyFollowUp from './agencyFollowUp'
 import agencyProject from './agencyProject'
 import agencySession from './agencySession'
 import agencySettings from './agencySettings'
@@ -21,6 +22,7 @@ import technology from './technology'
 export const dashboardSchemaTypes = [
   agencyProject,
   agencyClient,
+  agencyFollowUp,
   income,
   expense,
   agencySettings,

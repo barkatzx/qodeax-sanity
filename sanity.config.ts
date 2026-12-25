@@ -87,6 +87,11 @@ const dashboardConfig = defineConfig({
             S.listItem()
               .title('Clients')
               .child(S.documentTypeList('agencyClient').title('Clients')),
+            S.listItem()
+              .title('Client follow-ups')
+              .child(
+                S.documentTypeList('agencyFollowUp').title('Client follow-ups'),
+              ),
             S.divider(),
             S.listItem()
               .title('Income')
