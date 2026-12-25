@@ -58,18 +58,11 @@ export default defineType({
       validation: (Rule) => Rule.required().max(40),
     }),
     defineField({
-      name: 'name',
-      title: 'Client name',
+      name: 'company',
+      title: 'Company name',
       type: 'string',
       group: 'basic',
       validation: (Rule) => Rule.required().max(160),
-    }),
-    defineField({
-      name: 'company',
-      title: 'Company',
-      type: 'string',
-      group: 'basic',
-      validation: (Rule) => Rule.max(160),
     }),
     defineField({
       name: 'avatar',
@@ -149,7 +142,7 @@ export default defineType({
       type: 'array',
       group: 'contact',
       description:
-        'Contact persons for this client. The top-level client name, email, and phone remain for existing dashboard workflows.',
+        'Contact persons for this client. The top-level company name, email, and phone remain for existing dashboard workflows.',
       of: [
         {
           type: 'object',
@@ -493,9 +486,9 @@ export default defineType({
   ],
   orderings: [
     {
-      title: 'Name',
-      name: 'nameAsc',
-      by: [{field: 'name', direction: 'asc'}],
+      title: 'Company name',
+      name: 'companyAsc',
+      by: [{field: 'company', direction: 'asc'}],
     },
     {
       title: 'Newest first',
@@ -505,18 +498,17 @@ export default defineType({
   ],
   preview: {
     select: {
-      title: 'name',
       company: 'company',
       email: 'email',
       clientId: 'clientId',
       lifecycleStatus: 'lifecycleStatus',
       media: 'avatar',
     },
-    prepare({title, company, email, clientId, lifecycleStatus, media}) {
+    prepare({company, email, clientId, lifecycleStatus, media}) {
       const stage = lifecycleStatus === 'ONBOARDING' ? 'Onboarding' : 'Confirmed'
       return {
-        title: title || email,
-        subtitle: [clientId, stage, company, email].filter(Boolean).join(' · '),
+        title: company || email,
+        subtitle: [clientId, stage, email].filter(Boolean).join(' · '),
         media,
       }
     },
